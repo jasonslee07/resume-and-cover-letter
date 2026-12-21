@@ -1,0 +1,82 @@
+% Compile with pdfLaTeX. Edit the fields below for each application.
+% Escape special characters in text, e.g. AT\&T or 27\%.
+\RequirePackage{fix-cm}
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pagestyle{empty}
+
+% Application details
+\newcommand{\letterdate}{[MONTH] [DAY], [YEAR]} % Or use \today
+\newcommand{\company}{[COMPANY]}
+\newcommand{\recipient}{\company{} Recruiter}
+\newcommand{\positionTitle}{[POSITION TITLE]}
+\newcommand{\skillOne}{[KEY SKILL 1]}
+\newcommand{\skillTwo}{[KEY SKILL 2]}
+\newcommand{\experience}{[RELEVANT EXPERIENCE]}
+\newcommand{\problem}{[PROBLEM MENTIONED]}
+\newcommand{\initiative}{[SPECIFIC VALUE/PROJECT/INITIATIVE]}
+\newcommand{\strength}{[SKILL/PASSION]}
+\newcommand{\impact}{[IMPACT THAT RELATES TO COMPANY]}
+
+% Contact details
+\newcommand{\applicant}{Jason Lee}
+\newcommand{\phoneNumber}{(240) 302-0842}
+\newcommand{\contactEmail}{jasonlee131045@gmail.com}
+\newcommand{\linkedInURL}{\underline{linkedin.com/in/lee-s-jason}}
+\newcommand{\githubURL}{\underline{github.com/jasonslee07}}
+\newcommand{\websiteURL}{\underline{jasonslee.com}}
+\newcommand{\contactSep}{\hspace{5pt}\textbar\hspace{5pt}}
+
+\begin{document}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% Centered header in Computer Modern
+{\centering
+  {\fontsize{24}{28}\selectfont\scshape \applicant\par}
+  \vspace{4pt}
+  {\fontsize{10}{12}\selectfont
+    \phoneNumber\contactSep
+    \contactEmail\contactSep
+    \href{https://www.\linkedInURL}{\linkedInURL}\contactSep
+    \href{https://github.com/jasonslee07}{\githubURL}\contactSep
+    \href{https://\websiteURL}{\websiteURL}\contactSep
+    U.S. Citizen\par}
+}
+
+% Left-aligned body, single spacing, 12 pt between paragraphs
+\vspace{12pt}
+\raggedright
+\setlength{\parskip}{12pt}
+\letterdate\par
+Dear \recipient,
+
+I am Jason Lee, a junior at the University of Maryland, College Park, studying computer science and math with experience in \skillOne{} and \skillTwo{}.
+When I saw your opening for \positionTitle{}, I knew my background in \experience{} could help \company{} solve \problem{}.
+
+As a Software Engineer Intern at American Operator, I built the full data pipeline connecting three portfolio companies' CRMs and ten financial accounts into a full-stack KPI dashboard that replaced manual reporting for leadership.
+I used dbt to model the CRM data in BigQuery, and then used dlt and Inngest to sync the cleaned metrics into a PostgreSQL (Neon) database that the dashboard is built on.
+This experience taught me how to structure a relational database that supports dynamic, per-company KPIs.
+Separately, I built an AI pipeline that reads invoice PDFs, matches costs to jobs, and auto-files 70+ Knowify bills a month, eliminating a manual accounts payable process.
+I learned that during early stages of development, speed to get a working MVP can often be more valuable than getting a fully operational system.
+Getting a product out quickly accelerates the feedback cycle and helps uncover underlying architectural flaws, preventing larger technical issues down the line.
+
+Before that, as a Software Engineer Intern at Easy Dynamics, I built an IT service desk AI agent to help answer common IT questions asked by employees.
+I hosted the agent on Copilot Studio and trained it on SharePoint libraries.
+Moreover, I implemented automated ticket creation to Jira Service Management using Power Automate flows and OAuth 2.0 (3LO) custom connectors.
+The agent achieved a 27\% automated resolution rate and reduced the initial response time from 24 hours to under 10 seconds, significantly improving the employee experience and saving time for the IT department.
+
+What excites me most about \company{} is \initiative{}.
+I would love to bring my \strength{} to your team and help \impact{}.
+I would appreciate the chance to discuss how I can contribute to \company{}.
+You can reach me at \phoneNumber{} or \href{mailto:\contactEmail}{\contactEmail}.
+Thank you for your time, and I look forward to hearing from you.
+
+Best regards,\\[4pt]
+\applicant
+\end{document}
+
